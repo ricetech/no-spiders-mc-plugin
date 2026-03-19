@@ -18,8 +18,7 @@ object WorldScanner {
 
         plugin.server.worlds.forEach { world ->
             world.loadedChunks.forEach { chunk ->
-                val (spawnersInChunk) = scanChunk(chunk)
-                spawnersReplaced += spawnersInChunk
+                spawnersReplaced += scanChunk(chunk).spawners
             }
             paintingsReplaced += scanPaintings(world.entities)
         }
